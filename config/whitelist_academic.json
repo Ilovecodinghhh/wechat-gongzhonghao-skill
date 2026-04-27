@@ -1,0 +1,47 @@
+{
+  "description": "学术/专业领域高权重公众号白名单",
+  "last_updated": "2026-04-27",
+  "categories": {
+    "高校院所": {
+      "description": "985/211 高校及顶尖实验室官方号",
+      "accounts": [
+        {"name": "清华大学", "id": "", "domain": "综合"},
+        {"name": "北京大学", "id": "", "domain": "综合"},
+        {"name": "中国科学院", "id": "", "domain": "综合"},
+        {"name": "浙江大学", "id": "", "domain": "综合"},
+        {"name": "上海交通大学", "id": "", "domain": "综合"},
+        {"name": "复旦大学", "id": "", "domain": "综合"},
+        {"name": "南京大学", "id": "", "domain": "综合"},
+        {"name": "中国科学技术大学", "id": "", "domain": "综合"},
+        {"name": "哈尔滨工业大学", "id": "", "domain": "工程"},
+        {"name": "华中科技大学", "id": "", "domain": "综合"}
+      ]
+    },
+    "学术期刊与媒体": {
+      "description": "顶尖学术期刊及科技媒体中文号",
+      "accounts": [
+        {"name": "Nature自然科研", "id": "", "domain": "综合科学"},
+        {"name": "Science科学", "id": "", "domain": "综合科学"},
+        {"name": "Cell细胞", "id": "", "domain": "生物医学"},
+        {"name": "知识分子", "id": "", "domain": "科学传播"},
+        {"name": "科研圈", "id": "", "domain": "科学传播"},
+        {"name": "机器之心", "id": "", "domain": "人工智能"},
+        {"name": "量子位", "id": "", "domain": "人工智能"},
+        {"name": "DeepTech深科技", "id": "", "domain": "前沿科技"},
+        {"name": "环球科学", "id": "", "domain": "科学传播"},
+        {"name": "果壳", "id": "", "domain": "科学传播"}
+      ]
+    },
+    "行业实验室": {
+      "description": "各领域顶尖实验室与研究机构",
+      "accounts": [
+        {"name": "中科院物理所", "id": "", "domain": "物理"},
+        {"name": "中科院化学所", "id": "", "domain": "化学"},
+        {"name": "之江实验室", "id": "", "domain": "人工智能"},
+        {"name": "鹏城实验室", "id": "", "domain": "网络通信"},
+        {"name": "国家纳米科学中心", "id": "", "domain": "纳米科技"}
+      ]
+    }
+  },
+  "note": "请根据实际需求补充账号 ID（微信号或 biz ID）。可通过搜索确认后填入。"
+}

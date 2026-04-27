@@ -1,0 +1,163 @@
+# WeChat 公众号增强型 Skill 配置
+# 复制本文件为 settings.yaml 并填入你的 API Keys
+
+# ============================================
+# 搜索 API 配置
+# ============================================
+search:
+  # 搜狗微信搜索（推荐）
+  sogou:
+    enabled: true
+    # 如果使用第三方封装的 API
+    api_url: ""
+    api_key: ""
+
+  # 第三方公众号数据接口（如聚合数据等）
+  third_party:
+    enabled: false
+    api_url: ""
+    api_key: ""
+
+  # 默认搜索参数
+  defaults:
+    max_results: 20
+    days_back: 7
+    language: "zh-CN"
+
+# ============================================
+# 内容解析 API
+# ============================================
+parser:
+  # Jina Reader API（推荐用于公众号 URL 转 Markdown）
+  jina:
+    enabled: true
+    api_key: ""
+    base_url: "https://r.jina.ai"
+
+  # Firecrawl（备选）
+  firecrawl:
+    enabled: false
+    api_key: ""
+    base_url: "https://api.firecrawl.dev"
+
+  # OCR 配置（用于图片中的文字识别）
+  ocr:
+    enabled: false
+    provider: "paddleocr"  # paddleocr | tesseract | baidu_ocr
+    # 百度 OCR API（如果使用云端 OCR）
+    baidu:
+      app_id: ""
+      api_key: ""
+      secret_key: ""
+
+# ============================================
+# 验证 API
+# ============================================
+verification:
+  # 学术验证
+  semantic_scholar:
+    enabled: true
+    api_key: ""  # 可选，无 key 也可使用（有速率限制）
+    base_url: "https://api.semanticscholar.org/graph/v1"
+
+  arxiv:
+    enabled: true
+    # Arxiv API 不需要 key
+
+  crossref:
+    enabled: true
+    base_url: "https://api.crossref.org"
+    mailto: ""  # 填入邮箱可获得更高速率限制
+
+  # 企业验证
+  enterprise:
+    enabled: false
+    provider: "tianyancha"  # tianyancha | qichacha
+    api_key: ""
+
+# ============================================
+# 代理池配置
+# ============================================
+proxy:
+  enabled: false
+  # 推荐使用住宅代理（Residential Proxies）
+  provider: ""  # 代理服务商
+  pool_url: ""
+  username: ""
+  password: ""
+  # 轮换策略
+  rotation:
+    mode: "per_request"  # per_request | timed
+    interval_seconds: 300
+
+# ============================================
+# 缓存配置
+# ============================================
+cache:
+  enabled: true
+  backend: "diskcache"  # diskcache | redis
+  directory: "./cache"
+  # 不同类型内容的缓存时长（秒）
+  ttl:
+    search_results: 21600      # 6 小时
+    article_content: 86400     # 24 小时
+    academic_data: 172800      # 48 小时
+    recruitment_data: 21600    # 6 小时
+    enterprise_info: 604800    # 7 天
+  # Redis 配置（如果使用 Redis）
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: ""
+
+# ============================================
+# 请求频率限制
+# ============================================
+rate_limit:
+  # 每分钟最大请求数（保持"类人"频率）
+  max_requests_per_minute: 5
+  # 请求间最小间隔（秒）
+  min_interval_seconds: 12
+  # 随机延迟范围（秒），模拟真实用户行为
+  random_delay:
+    min: 2
+    max: 8
+
+# ============================================
+# 质量评分权重
+# ============================================
+scoring:
+  weights:
+    citation_density: 0.25       # 引用密度
+    ad_ratio: -0.20              # 广告比率（负权重）
+    account_authority: 0.25      # 主体资质
+    originality: 0.15            # 原创性
+    sentiment_neutrality: 0.15   # 情感中立性
+
+  thresholds:
+    min_quality_score: 0.4       # 低于此分数的文章标记为低质量
+    high_quality_score: 0.75     # 高于此分数的文章标记为高质量
+
+# ============================================
+# 白名单配置
+# ============================================
+whitelist:
+  # 白名单文件路径
+  academic: "config/whitelist_academic.json"
+  recruitment: "config/whitelist_recruitment.json"
+  official: "config/whitelist_official.json"
+  # 白名单账号的评分加成
+  score_bonus: 0.15
+
+# ============================================
+# 输出配置
+# ============================================
+output:
+  format: "markdown"  # markdown | json
+  # 招聘信息：自动过滤超过此天数的失效信息
+  recruitment_expiry_days: 30
+  # 去重：基于"公司名+岗位名" MD5
+  dedup_enabled: true
+  # 最大输出条目数
+  max_items: 50
